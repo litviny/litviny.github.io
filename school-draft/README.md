@@ -9,3 +9,6 @@ Not live. Do not merge into main without Anton's go-ahead.
 
 To publish: school/index.html and school/programma.pdf from this folder, plus main.html as the root index.html
 (rebuild first if main has changed, so newer edits are not overwritten).
+
+Language addresses (Dec 27): build.py also writes lang/{en,uk,ru,es}/index.html and lang/sitemap.xml from main.html.
+When publishing, also upload those to /en/ /uk/ /ru/ /es/ and /sitemap.xml, so they get the school link too.

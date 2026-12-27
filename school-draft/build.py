@@ -105,7 +105,14 @@ out+=tail_js
 out=out.replace("path:function(){return '/'+cur()}","path:function(){return '/school/'+cur()}")
 titles='const titles={'+','.join(f'"{k}":"{v["title"]}"' for k,v in L.items())+'};'
 out,n=re.subn(r'const titles=\{.*?\};',lambda m:titles,out); assert n==1
-open('index.html','w').write(out); open('index.html','w').write(out)
+# the school page is one address with 4 languages: keep in-page switching
+out=re.sub(r'<a href="/(\w\w)/" lang="\1" hreflang="\1" aria-label="([^"]+)"( aria-current="page")? class="lv-language" data-set="\1">([^<]+)</a>',
+           lambda m:f'<button type="button" lang="{m[1]}" aria-label="{m[2]}"'+(' aria-pressed="true"' if m[3] else '')+f' class="lv-language" data-set="{m[1]}">{m[4]}</button>',out)
+out=out.replace('.lv-language[aria-current="page"]','.lv-language[aria-pressed="true"]')
+out=re.sub(r'\n<link rel="alternate" hreflang="[^>]*>','',out)
+a="if(b){try{localStorage.setItem('lang',b.dataset.set)}catch{}}"; assert a in out
+out=out.replace(a,"if(b){setLang(b.dataset.set);try{localStorage.setItem('lang',b.dataset.set)}catch{}}")
+open('index.html','w').write(out)
 # main page draft with link
 txt={'Записаться / задать вопрос':'Подробнее о школе →'}
 more=['Подробнее о школе →','Докладніше про школу →','More about the school →','Más sobre la escuela →']
@@ -117,7 +124,9 @@ for x,lang in reversed(list(zip(pos,order))):
     e=m2.find('</details></div>',x)+len('</details>')
     m2=m2[:e]+f'<a class="sc-more" href="/school/">{names[lang]}</a>'+m2[e:]
 m2=m2.replace('</style>','.sc-more{display:block;margin-top:14px;color:#2e4b3e;font-weight:600}</style>')
-open('main.html','w').write(m2); open('main.html','w').write(m2)
+open('main.html','w').write(m2)
+import subprocess,sys
+subprocess.run([sys.executable,'../_tools/build_lang.py','main.html','lang','--school'],check=True)
 print('ok',len(out))
 
 # brochure (RU)
