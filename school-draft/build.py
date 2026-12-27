@@ -80,7 +80,7 @@ out=head.replace('<link rel="canonical" href="https://litviny.com/">','<link rel
 out=re.sub(r'<title>.*?</title>','<title>Path to Yourself School</title>',out)
 out=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Training for staff, volunteers and counselors: 32 teaching hours.">',out)
 out=re.sub(r'(property="og:title" content=")[^"]*',r'\1Path to Yourself School',out)
-out=out.replace('</style>','.sc-top{display:grid;gap:.8rem;max-width:40rem}.sc-back{color:#2e4b3e;font-size:.9rem;justify-self:start}.sc-facts{font-weight:600;color:#2e4b3e;margin:0}.sc-list{margin:0 0 1rem;padding-inline-start:1.2rem;max-width:40rem}.sc-list li{margin-bottom:4px}.sc-cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-start}.sc-pdf{color:#2e4b3e;font-weight:600;padding:.6rem 0}.sc-sub{display:block;margin:4px 0 0;padding-inline-start:1.1rem}.sc-sub li{margin-bottom:2px}.sc-formats{margin-top:1.4rem;font-weight:600;color:#2e4b3e}</style>')+'<body>'
+out=out.replace('</style>','.sc-top{display:grid;gap:.8rem;max-width:40rem}.sc-back{color:#2e4b3e;font-size:.9rem;justify-self:start}.sc-facts{font-weight:600;color:#2e4b3e;margin:0}.sc-list{margin:0 0 1rem;padding-inline-start:1.2rem;max-width:40rem}.sc-list li{margin-bottom:4px}.sc-cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-start}.sc-pdf{color:#2e4b3e;font-weight:600;padding:.6rem 0}.sc-dir{font:600 1rem/1.4 Inter,system-ui,sans-serif;color:#2e4b3e;margin:1.4rem 0 .4rem;max-width:40rem}.sc-formats{margin-top:1.4rem;font-weight:600;color:#2e4b3e}</style>')+'<body>'
 blocksrc=re.split(r'(?=<div class="lang-block" data-lang=")',h[h.find('<body>')+6:h.rfind('</main></div>')+13])
 for src in blocksrc:
     if not src: continue
@@ -94,8 +94,9 @@ for src in blocksrc:
     body=(f'<div class="sc-top"><a class="sc-back" href="/">{t["back"]}</a><p class="lv-eyebrow">{t["eyebrow"]}</p><h1>{t["title"]}</h1>{p(t["lead"])}'
           f'<div class="sc-cta">{chooser}<a class="sc-pdf" href="/school/programma.pdf" download>{t["pdf"]}</a></div></div></div>'
           + sec(t['about'],p(t['about_p']))
-          + sec(t['lessons_h'],rows([(f'{i}.',x,'') for i,x in enumerate(t['lessons'],1)]))
-          + sec(t['nine_h'],rows([(f'{i}.',x,'<ul class="sc-sub">'+''.join(f'<li>{y}</li>' for y in t['sub'][i-1])+'</ul>') for i,x in enumerate(t['steps'],1)])+f'<p class="para sc-formats">{t["formats"]}</p>')
+          + sec(t['two_h'],'<h3 class="sc-dir">1. '+t['nine_h']+'</h3>'+rows([(f'{i}.',x,'') for i,x in enumerate(t['steps'],1)])
+                +'<h3 class="sc-dir">2. '+t['lessons_h']+'</h3>'+rows([(f'{i}.',x,'') for i,x in enumerate(t['lessons'],1)])
+                +f'<p class="para sc-formats">{t["formats"]}</p>')
           + sec(t['get'],ul(t['get_p']))
           + sec(t['after'],p(t['after_p']))
           + sec(t['org'],p(t['org_p'])+p(t['org_p2'])+chooser))
@@ -122,10 +123,9 @@ print('ok',len(out))
 # brochure (RU)
 t=L['ru']
 li=lambda xs,tag='ul':f'<{tag}>'+''.join(f'<li>{x}</li>' for x in xs)+f'</{tag}>'
-steps=''.join(f'<div class="st"><b>{i}. {x}</b>{li(t["sub"][i-1])}</div>' for i,x in enumerate(t['steps'],1))
 contacts='<div class="box"><b>Записаться или задать вопрос</b><br>Антон и Татьяна Литвин (США): +1 (814) 738-3866, Telegram и WhatsApp<br>Испания, Евгений: +34 666 651 837<br>Украина, Игорь: +380 95 604 92 58 · Сергей: +380 73 253 52 35<br><a href="https://litviny.com/school/">litviny.com/school</a></div>'
-css='@page{size:Letter;margin:0}*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;font:10.5pt/1.45 Inter,sans-serif;color:#3a342b}.pg{width:8.5in;height:11in;padding:.6in .7in;background:#f7f1e3;page-break-after:always;overflow:hidden}h1,h2{font-family:"PT Serif",serif;font-weight:400;color:#2e4b3e;margin:0}h1{font-size:28pt}h2{font-size:14.5pt;margin:16px 0 6px}.eb{color:#9a6b23;font-size:8.5pt;font-weight:600;letter-spacing:.2em;text-transform:uppercase}p{margin:0 0 8px}ul,ol{margin:0 0 8px;padding-left:18px}.f{font-weight:600;color:#2e4b3e;margin-top:8px}.cols{columns:3;column-gap:20px;font-size:9.5pt;line-height:1.4}.cols ul{padding-left:14px}.st{break-inside:avoid;margin-bottom:8px}.st b{color:#2e4b3e}.st ul{margin:2px 0 0}.box{margin-top:14px;background:#2e4b3e;color:#f7f1e3;border-radius:12px;padding:14px 18px}.box a{color:#f7f1e3}.small{font-size:8.5pt;color:#6d6558;margin-top:10px}'
+css='@page{size:Letter;margin:0}*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;font:10.5pt/1.45 Inter,sans-serif;color:#3a342b}.pg{width:8.5in;height:11in;padding:.6in .7in;background:#f7f1e3;page-break-after:always;overflow:hidden}h1,h2{font-family:"PT Serif",serif;font-weight:400;color:#2e4b3e;margin:0}h1{font-size:28pt}h2{font-size:14.5pt;margin:16px 0 6px}.eb{color:#9a6b23;font-size:8.5pt;font-weight:600;letter-spacing:.2em;text-transform:uppercase}p{margin:0 0 8px}ul,ol{margin:0 0 8px;padding-left:18px}h3{font-size:10.5pt;color:#2e4b3e;margin:10px 0 4px}.f{font-weight:600;color:#2e4b3e;margin-top:8px}.cols{columns:3;column-gap:20px;font-size:9.5pt;line-height:1.4}.cols ul{padding-left:14px}.st{break-inside:avoid;margin-bottom:8px}.st b{color:#2e4b3e}.st ul{margin:2px 0 0}.box{margin-top:14px;background:#2e4b3e;color:#f7f1e3;border-radius:12px;padding:14px 18px}.box a{color:#f7f1e3}.small{font-size:8.5pt;color:#6d6558;margin-top:10px}'
 doc=(f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=PT+Serif&display=swap"><style>{css}</style></head><body>'
- f'<div class="pg"><p class="eb">{t["eyebrow"]}</p><h1>{t["title"]}</h1><p>{t["lead"]}</p><h2>{t["about"]}</h2><p>{t["about_p"]}</p><h2>{t["lessons_h"]}</h2>{li(t["lessons"],"ol")}<h2>{t["get"]}</h2>{li(t["get_p"])}</div>'
- f'<div class="pg"><h2 style="margin-top:0">{t["nine_h"]}</h2><div class="cols">{steps}</div><p class="f">{t["formats"]}</p><h2>{t["after"]}</h2><p>{t["after_p"]}</p><h2>{t["org"]}</h2><p>{t["org_p"]}</p><p>{t["org_p2"]}</p>{contacts}<p class="small">Мы не врачи и не психиатры. Эти материалы носят просветительский характер.</p></div></body></html>')
+ f'<div class="pg"><p class="eb">{t["eyebrow"]}</p><h1>{t["title"]}</h1><p>{t["lead"]}</p><h2>{t["about"]}</h2><p>{t["about_p"]}</p><h2>{t["two_h"]}</h2><h3>1. {t["nine_h"]}</h3>{li(t["steps"],"ol")}<h3>2. {t["lessons_h"]}</h3>{li(t["lessons"],"ol")}<p class="f">{t["formats"]}</p></div>'
+ f'<div class="pg"><h2 style="margin-top:0">{t["get"]}</h2>{li(t["get_p"])}<h2>{t["after"]}</h2><p>{t["after_p"]}</p><h2>{t["org"]}</h2><p>{t["org_p"]}</p><p>{t["org_p2"]}</p>{contacts}<p class="small">Мы не врачи и не психиатры. Эти материалы носят просветительский характер.</p></div></body></html>')
 open('brochure.html','w').write(doc)
